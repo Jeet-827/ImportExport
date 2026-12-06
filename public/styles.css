@@ -180,6 +180,48 @@ body {
 .status-dot.online { background: var(--accent); }
 .status-dot.offline { background: var(--danger); }
 
+.menu-toggle {
+  display: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 9px;
+  border: 1px solid var(--border-strong);
+  background: #ffffff;
+  color: var(--text);
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.menu-toggle:hover { background: var(--bg-subtle); }
+
+.mobile-menu {
+  border-top: 1px solid var(--border);
+  background: #ffffff;
+  padding: 10px 20px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.mobile-nav-link {
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 12px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.mobile-nav-link:hover { background: var(--bg-subtle); color: var(--text); }
+.mobile-nav-link.active { background: var(--blue-soft); color: var(--blue); font-weight: 600; }
+.mobile-nav-link.mobile-cta { margin-top: 4px; background: var(--navy); color: #ffffff; text-align: center; font-weight: 600; }
+
 /* Home Hero */
 .hero-navy {
   background: var(--navy);
@@ -826,8 +868,13 @@ tbody tr:hover { background: #f8fafc; }
     transform: rotate(90deg);
   }
 
-  .nav-links {
+  .nav-links,
+  .hide-mobile {
     display: none;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
   }
 
   .cta-banner {

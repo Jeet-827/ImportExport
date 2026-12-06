@@ -100,11 +100,25 @@ const PRODUCTS_BY_CATEGORY = {
 
 // View switching
 const views = document.querySelectorAll(".view");
-const navLinks = document.querySelectorAll(".nav-link");
+const navLinks = document.querySelectorAll(".nav-link, .mobile-nav-link");
+const menuToggleBtn = document.getElementById("menuToggleBtn");
+const mobileMenu = document.getElementById("mobileMenu");
+
+function closeMobileMenu() {
+  if (!mobileMenu || !menuToggleBtn) return;
+  mobileMenu.classList.add("hidden");
+  menuToggleBtn.setAttribute("aria-expanded", "false");
+}
+
+menuToggleBtn?.addEventListener("click", () => {
+  const isHidden = mobileMenu.classList.toggle("hidden");
+  menuToggleBtn.setAttribute("aria-expanded", String(!isHidden));
+});
 
 function switchView(viewName) {
   views.forEach((v) => v.classList.toggle("hidden", v.id !== `view-${viewName}`));
   navLinks.forEach((l) => l.classList.toggle("active", l.dataset.view === viewName));
+  closeMobileMenu();
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
