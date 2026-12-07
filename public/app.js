@@ -468,7 +468,7 @@ async function runTradeSearch() {
   }
 }
 
-function updatePortListForState(countryName, stateName, portListEl, portInputEl, clearIfMismatch = true) {
+function updatePortListForState(countryName, stateName, portListEl, portInputEl) {
   const stateMap = PORT_STATES_BY_COUNTRY[countryName.trim()] || {};
   const ports = stateMap[stateName.trim()] || [];
   portListEl.innerHTML = "";
@@ -477,17 +477,10 @@ function updatePortListForState(countryName, stateName, portListEl, portInputEl,
     opt.value = p;
     portListEl.appendChild(opt);
   }
-  if (ports.length > 0) {
-    portInputEl.placeholder = `Choose 1 port (${ports.length} in state)`;
-    if (clearIfMismatch && !ports.some((p) => p.toLowerCase() === portInputEl.value.trim().toLowerCase())) {
-      portInputEl.value = ports[0];
-    }
-  } else {
-    portInputEl.placeholder = "Type port name (optional)";
-  }
+  portInputEl.placeholder = ports.length > 0 ? `Choose 1 port (${ports.length} in state)` : "Type port name (optional)";
 }
 
-function updatePortStateOptions(countryName, stateListEl, stateInputEl, portListEl, portInputEl, clearIfMismatch = true) {
+function updatePortStateOptions(countryName, stateListEl, stateInputEl, portListEl, portInputEl) {
   const stateMap = PORT_STATES_BY_COUNTRY[countryName.trim()] || {};
   const states = Object.keys(stateMap);
   stateListEl.innerHTML = "";
@@ -496,27 +489,17 @@ function updatePortStateOptions(countryName, stateListEl, stateInputEl, portList
     opt.value = s;
     stateListEl.appendChild(opt);
   }
-  if (states.length > 0) {
-    stateInputEl.placeholder = `Select port state (${states.length} available)`;
-    if (clearIfMismatch && !states.some((s) => s.toLowerCase() === stateInputEl.value.trim().toLowerCase())) {
-      stateInputEl.value = states[0];
-    }
-  } else {
-    stateInputEl.placeholder = "Type port state / region (optional)";
-  }
-  updatePortListForState(countryName, stateInputEl.value, portListEl, portInputEl, clearIfMismatch);
+  stateInputEl.placeholder = states.length > 0 ? `Select port state (${states.length} available)` : "Type port state / region (optional)";
+  updatePortListForState(countryName, stateInputEl.value, portListEl, portInputEl);
 }
 
-function updateProductOptions(category, keepExisting = false) {
+function updateProductOptions(category) {
   const items = PRODUCTS_BY_CATEGORY[category] || [];
   productNameListEl.innerHTML = "";
   for (const item of items) {
     const opt = document.createElement("option");
     opt.value = item;
     productNameListEl.appendChild(opt);
-  }
-  if (!keepExisting && items.length > 0) {
-    productNameEl.value = items[0];
   }
 }
 
