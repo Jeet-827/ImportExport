@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/styles.css?v=4" />
+  <link rel="stylesheet" href="/styles.css?v=5" />
 </head>
 <body>
   <datalist id="countryList"></datalist>
@@ -23,6 +23,8 @@
         <nav class="nav-links" aria-label="Primary">
           <button class="nav-link active" type="button" data-view="home" data-i18n="navHome">Home</button>
           <button class="nav-link" type="button" data-view="lookup" data-i18n="navLookup">Trade Lookup</button>
+          <button class="nav-link" type="button" data-view="india-imports" data-i18n="navImports">India Imports</button>
+          <button class="nav-link" type="button" data-view="bot" data-i18n="navBot">Trade Bot</button>
         </nav>
 
         <div class="nav-controls">
@@ -38,9 +40,20 @@
             <svg id="themeIconMoon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
             <svg id="themeIconSun" class="hidden" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
           </button>
+          <button class="menu-toggle" id="menuToggleBtn" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobileMenu">
+            <svg id="menuIconOpen" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+            <svg id="menuIconClose" class="hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+          </button>
         </div>
       </div>
     </div>
+
+    <nav class="mobile-menu hidden" id="mobileMenu" aria-label="Mobile navigation">
+      <button class="mobile-nav-link active" type="button" data-view="home" data-i18n="navHome">Home</button>
+      <button class="mobile-nav-link" type="button" data-view="lookup" data-i18n="navLookup">Trade Lookup</button>
+      <button class="mobile-nav-link" type="button" data-view="india-imports" data-i18n="navImports">India Imports</button>
+      <button class="mobile-nav-link" type="button" data-view="bot" data-i18n="navBot">Trade Bot</button>
+    </nav>
   </header>
 
   <!-- VIEW 1: HOME -->
@@ -87,29 +100,29 @@
       <div class="eyebrow-blue" data-i18n="toolsEyebrow">SHIPPING TOOLS</div>
       <h2 class="h2-lg" data-i18n="toolsTitle">Tools for every stage of shipping</h2>
       <div class="tools-grid">
-        <article class="tool-card">
+        <article class="tool-card" data-view="lookup" role="button" tabindex="0">
           <div class="tool-icon">&#128196;</div>
           <h3 data-i18n="tool1Title">Trade requirements</h3>
           <p data-i18n="tool1Sub">Find Required, Conditional, and Verify documents for any country and port pair.</p>
-          <button class="link-blue" type="button" data-view="lookup" data-i18n="tool1Link">Open trade lookup &rarr;</button>
+          <span class="link-blue" data-i18n="tool1Link">Open trade lookup &rarr;</span>
         </article>
-        <article class="tool-card">
+        <article class="tool-card" data-view="india-imports" role="button" tabindex="0">
           <div class="tool-icon">&#128202;</div>
           <h3 data-i18n="tool2Title">India state imports</h3>
           <p data-i18n="tool2Sub">Explore the top imported commodities across Indian states plus official trade portals.</p>
-          <button class="link-blue" type="button" data-view="india-imports" data-i18n="tool2Link">View state imports &rarr;</button>
+          <span class="link-blue" data-i18n="tool2Link">View state imports &rarr;</span>
         </article>
-        <article class="tool-card">
+        <article class="tool-card" data-view="bot" role="button" tabindex="0">
           <div class="tool-icon">&#128172;</div>
           <h3 data-i18n="tool3Title">Trade assistant</h3>
           <p data-i18n="tool3Sub">Ask about Incoterms, paperwork, CFIA/DGFT rules, or what to check before shipping.</p>
-          <button class="link-blue" type="button" data-view="bot" data-i18n="tool3Link">Ask Trade Bot &rarr;</button>
+          <span class="link-blue" data-i18n="tool3Link">Ask Trade Bot &rarr;</span>
         </article>
-        <article class="tool-card">
+        <article class="tool-card" data-view="quote" role="button" tabindex="0">
           <div class="tool-icon">&#128674;</div>
           <h3 data-i18n="tool4Title">Freight quote</h3>
           <p data-i18n="tool4Sub">Share your origin port, destination port, and container details for a shipment quote.</p>
-          <button class="link-blue" type="button" data-view="quote" data-i18n="tool4Link">Request a quote &rarr;</button>
+          <span class="link-blue" data-i18n="tool4Link">Request a quote &rarr;</span>
         </article>
       </div>
     </div>
@@ -492,6 +505,6 @@
     </div>
   </footer>
 
-  <script src="/app.js?v=4" type="module"></script>
+  <script src="/app.js?v=5" type="module"></script>
 </body>
 </html>

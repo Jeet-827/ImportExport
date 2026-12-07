@@ -101,8 +101,38 @@ const PRODUCTS_BY_CATEGORY = {
 // View switching & Back navigation
 const views = document.querySelectorAll(".view");
 const navLinks = document.querySelectorAll(".nav-link");
+const mobileNavLinks = document.querySelectorAll(".mobile-nav-link");
+const menuToggleBtn = document.getElementById("menuToggleBtn");
+const mobileMenu = document.getElementById("mobileMenu");
+const menuIconOpen = document.getElementById("menuIconOpen");
+const menuIconClose = document.getElementById("menuIconClose");
 let currentView = "home";
 const viewHistory = [];
+
+function setMobileMenuOpen(isOpen) {
+  if (!mobileMenu || !menuToggleBtn) return;
+  mobileMenu.classList.toggle("hidden", !isOpen);
+  menuToggleBtn.setAttribute("aria-expanded", String(isOpen));
+  menuIconOpen?.classList.toggle("hidden", isOpen);
+  menuIconClose?.classList.toggle("hidden", !isOpen);
+}
+
+menuToggleBtn?.addEventListener("click", (e) => {
+  e.stopPropagation();
+  const isCurrentlyOpen = menuToggleBtn.getAttribute("aria-expanded") === "true";
+  setMobileMenuOpen(!isCurrentlyOpen);
+});
+
+document.addEventListener("click", (e) => {
+  if (!mobileMenu || mobileMenu.classList.contains("hidden")) return;
+  if (!e.target.closest(".navbar")) {
+    setMobileMenuOpen(false);
+  }
+});
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") setMobileMenuOpen(false);
+});
 
 function switchView(viewName, pushHistory = true) {
   if (pushHistory && currentView && currentView !== viewName) {
@@ -111,6 +141,8 @@ function switchView(viewName, pushHistory = true) {
   currentView = viewName;
   views.forEach((v) => v.classList.toggle("hidden", v.id !== `view-${viewName}`));
   navLinks.forEach((l) => l.classList.toggle("active", l.dataset.view === viewName));
+  mobileNavLinks.forEach((l) => l.classList.toggle("active", l.dataset.view === viewName));
+  setMobileMenuOpen(false);
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
@@ -341,6 +373,14 @@ document.querySelectorAll("[data-view]").forEach((el) => {
     e.preventDefault();
     switchView(el.dataset.view);
   });
+  if (el.getAttribute("role") === "button") {
+    el.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        el.click();
+      }
+    });
+  }
 });
 
 // Populate Country Datalist
@@ -961,7 +1001,7 @@ document.getElementById("loadFirstStateBtn")?.addEventListener("click", () => lo
 
 document.querySelectorAll('[data-view="india-imports"]').forEach((el) => {
   el.addEventListener("click", () => {
-    if (!stateImportsCache.has(activeIndiaState)) {
+    if (!stateImportsCache.has(`${currentLang}:${activeIndiaState}`)) {
       loadIndiaStateImports(activeIndiaState);
     }
   });
