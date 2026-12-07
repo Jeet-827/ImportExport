@@ -123,12 +123,13 @@ document.querySelectorAll("[data-back]").forEach((btn) => {
 
 // Theme toggle (Light / Dark)
 const themeToggleBtn = document.getElementById("themeToggleBtn");
+const themeIconMoon = document.getElementById("themeIconMoon");
+const themeIconSun = document.getElementById("themeIconSun");
 function applyTheme(theme) {
   document.documentElement.setAttribute("data-theme", theme);
   localStorage.setItem("trade_bot_theme", theme);
-  if (themeToggleBtn) {
-    themeToggleBtn.textContent = theme === "dark" ? "Light" : "Dark";
-  }
+  themeIconMoon?.classList.toggle("hidden", theme === "dark");
+  themeIconSun?.classList.toggle("hidden", theme !== "dark");
 }
 applyTheme(localStorage.getItem("trade_bot_theme") || "light");
 themeToggleBtn?.addEventListener("click", () => {
@@ -139,8 +140,8 @@ themeToggleBtn?.addEventListener("click", () => {
 // Language switcher (EN / HI / GU)
 const I18N = {
   en: {
-    navHome: "Home", navLookup: "Trade lookup", navImports: "India imports", navBot: "Trade Bot", navQuote: "Request a quote ↗",
-    backBtn: "← Back", lookupEyebrow: "TRADE INTELLIGENCE", lookupTitle: "Import & export requirements",
+    navHome: "Home", navLookup: "Trade Lookup", navImports: "India Imports", navBot: "Trade Bot", navQuote: "Request a quote ↗",
+    backBtn: "← Back to Home", internalPill: "Internal page", lookupEyebrow: "TRADE INTELLIGENCE", lookupTitle: "Import & export requirements",
     lookupSub: "Enter an origin, a destination, and a product to find the documents and compliance steps to check.",
     routeCardTitle: "Route & product", routeCardSub: "Select both ports and describe the goods you're planning to ship.",
     exportFrom: "Export from", importTo: "Import to",
@@ -155,7 +156,7 @@ const I18N = {
   },
   hi: {
     navHome: "होम", navLookup: "ट्रेड लुकअप", navImports: "भारत आयात", navBot: "ट्रेड बॉट", navQuote: "कोटेशन लें ↗",
-    backBtn: "← वापस", lookupEyebrow: "ट्रेड इंटेलिजेंस", lookupTitle: "आयात और निर्यात आवश्यकताएँ",
+    backBtn: "← होम पर वापस", internalPill: "आंतरिक पृष्ठ", lookupEyebrow: "ट्रेड इंटेलिजेंस", lookupTitle: "आयात और निर्यात आवश्यकताएँ",
     lookupSub: "दस्तावेज़ और नियम जानने के लिए मूल देश, गंतव्य देश और उत्पाद दर्ज करें।",
     routeCardTitle: "रूट और उत्पाद", routeCardSub: "दोनों पोर्ट चुनें और अपने माल का विवरण लिखें।",
     exportFrom: "निर्यात कहाँ से", importTo: "आयात कहाँ को",
@@ -170,7 +171,7 @@ const I18N = {
   },
   gu: {
     navHome: "હોમ", navLookup: "ટ્રેડ લુકઅપ", navImports: "ભારત આયાત", navBot: "ટ્રેડ બોટ", navQuote: "ક્વોટ મેળવો ↗",
-    backBtn: "← પાછા", lookupEyebrow: "ટ્રેડ ઇન્ટેલિજન્સ", lookupTitle: "આયાત અને નિકાસ જરૂરિયાતો",
+    backBtn: "← હોમ પર પાછા", internalPill: "આંતરિક પૃષ્ઠ", lookupEyebrow: "ટ્રેડ ઇન્ટેલિજન્સ", lookupTitle: "આયાત અને નિકાસ જરૂરિયાતો",
     lookupSub: "દસ્તાવેજો અને નિયમો જાણવા માટે મૂળ દેશ, ગંતવ્ય દેશ અને ઉત્પાદન દાખલ કરો.",
     routeCardTitle: "રૂટ અને ઉત્પાદન", routeCardSub: "બંને પોર્ટ પસંદ કરો અને તમારા માલની વિગતો લખો.",
     exportFrom: "નિકાસ ક્યાંથી", importTo: "આયાત ક્યાં",
