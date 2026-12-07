@@ -44,7 +44,7 @@ function rateLimit(req, res, next) {
   next();
 }
 
-app.use(express.static(path.join(__dirname, "public"), { maxAge: "1h" }));
+app.use(express.static(path.join(__dirname, "public")));
 
 app.get("/api/health", (req, res) => {
   const provider = process.env.AI_PROVIDER === "openrouter" ? "openrouter" : "hf";
