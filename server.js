@@ -52,14 +52,14 @@ app.get("/api/health", (req, res) => {
 });
 
 app.post("/api/chat", rateLimit, async (req, res) => {
-  const { question } = req.body || {};
+  const { question, language } = req.body || {};
 
   if (!question || typeof question !== "string" || !question.trim()) {
     return res.status(400).json({ error: "question is required" });
   }
 
   try {
-    const answer = await askAI(question.trim().slice(0, 2000));
+    const answer = await askAI(question.trim().slice(0, 2000), typeof language === "string" ? language : "en");
     res.json({ answer });
   } catch (err) {
     console.error(err);
@@ -68,7 +68,7 @@ app.post("/api/chat", rateLimit, async (req, res) => {
 });
 
 app.post("/api/trade-intel", rateLimit, async (req, res) => {
-  const { originCountry, originRegion, originPort, destCountry, destRegion, destPort, category, product } = req.body || {};
+  const { originCountry, originRegion, originPort, destCountry, destRegion, destPort, category, product, language } = req.body || {};
 
   if (!originCountry || typeof originCountry !== "string" || !destCountry || typeof destCountry !== "string") {
     return res.status(400).json({ error: "originCountry and destCountry are required" });
@@ -84,6 +84,7 @@ app.post("/api/trade-intel", rateLimit, async (req, res) => {
       destPort: typeof destPort === "string" ? destPort.trim().slice(0, 120) : "",
       category: typeof category === "string" ? category.trim().slice(0, 120) : "",
       product: typeof product === "string" ? product.trim().slice(0, 500) : "",
+      language: typeof language === "string" ? language : "en",
     });
     res.json(result);
   } catch (err) {
@@ -93,14 +94,14 @@ app.post("/api/trade-intel", rateLimit, async (req, res) => {
 });
 
 app.post("/api/india-imports", rateLimit, async (req, res) => {
-  const { state } = req.body || {};
+  const { state, language } = req.body || {};
 
   if (!state || typeof state !== "string" || !state.trim()) {
     return res.status(400).json({ error: "state is required" });
   }
 
   try {
-    const result = await getIndiaStateImports(state.trim().slice(0, 100));
+    const result = await getIndiaStateImports(state.trim().slice(0, 100), typeof language === "string" ? language : "en");
     res.json(result);
   } catch (err) {
     console.error(err);

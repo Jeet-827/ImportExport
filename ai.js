@@ -57,9 +57,17 @@ async function callLLM(messages) {
   return result.choices[0].message.content;
 }
 
-export async function askAI(question) {
+function languageInstruction(language) {
+  if (language === "hi") return "Respond in Hindi (Devanagari script) while keeping official portal names and acronyms (IEC, DGFT, CFIA, CBSA, HS) clear.";
+  if (language === "gu") return "Respond in Gujarati script while keeping official portal names and acronyms (IEC, DGFT, CFIA, CBSA, HS) clear.";
+  return "";
+}
+
+export async function askAI(question, language = "en") {
+  const langNote = languageInstruction(language);
+  const system = langNote ? `${SYSTEM_PROMPT}\n${langNote}` : SYSTEM_PROMPT;
   return callLLM([
-    { role: "system", content: SYSTEM_PROMPT },
+    { role: "system", content: system },
     { role: "user", content: question },
   ]);
 }
@@ -104,15 +112,18 @@ export async function getTradeIntelligence({
   destPort = "",
   category = "",
   product = "",
+  language = "en",
 }) {
   const origin = [originPort, originRegion, originCountry].filter(Boolean).join(", ");
   const dest = [destPort, destRegion, destCountry].filter(Boolean).join(", ");
+  const langNote = languageInstruction(language);
 
   const prompt = `Provide general import-export trade intelligence for this corridor:
 - Exporting Origin: ${origin}
 - Importing Destination: ${dest}
 - Product Category: ${category || "General Merchandise"}
 - Product Description: ${product || "General commercial goods"}
+${langNote ? `- Language: ${langNote}` : ""}
 
 Rules:
 - Give general trade guidance only. Never guess exact binding HS codes or exact duty rates.
@@ -166,8 +177,10 @@ Rules:
   return { markdown: raw };
 }
 
-export async function getIndiaStateImports(state) {
+export async function getIndiaStateImports(state, language = "en") {
+  const langNote = languageInstruction(language);
   const prompt = `List the most imported commodities/items into the Indian state/UT of "${state}".
+${langNote ? `Language requirement: ${langNote}` : ""}
 
 Rules:
 - Give accurate general trade intelligence based on ${state}'s industrial clusters, seaports, airports, and ICDs.

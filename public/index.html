@@ -23,10 +23,10 @@
       </a>
 
       <nav class="nav-links" aria-label="Primary">
-        <button class="nav-link active" type="button" data-view="home">Home</button>
-        <button class="nav-link" type="button" data-view="lookup">Trade lookup</button>
-        <button class="nav-link" type="button" data-view="india-imports">India imports</button>
-        <button class="nav-link" type="button" data-view="bot">Trade Bot</button>
+        <button class="nav-link active" type="button" data-view="home" data-i18n="navHome">Home</button>
+        <button class="nav-link" type="button" data-view="lookup" data-i18n="navLookup">Trade lookup</button>
+        <button class="nav-link" type="button" data-view="india-imports" data-i18n="navImports">India imports</button>
+        <button class="nav-link" type="button" data-view="bot" data-i18n="navBot">Trade Bot</button>
       </nav>
 
       <div class="nav-actions">
@@ -34,20 +34,15 @@
           <span class="status-dot" id="statusDot"></span>
           <span id="statusText">Checking...</span>
         </div>
-        <button class="btn btn-navy btn-sm hide-mobile" type="button" data-view="quote">Request a quote &#8599;</button>
-        <button class="menu-toggle" id="menuToggleBtn" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobileMenu">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
-        </button>
+        <select id="langSelect" class="lang-select" aria-label="Select language">
+          <option value="en">EN</option>
+          <option value="hi">हिन्दी</option>
+          <option value="gu">ગુજરાતી</option>
+        </select>
+        <button class="theme-toggle" id="themeToggleBtn" type="button" aria-label="Toggle dark mode">Dark</button>
+        <button class="btn btn-navy btn-sm" type="button" data-view="quote" data-i18n="navQuote">Request a quote &#8599;</button>
       </div>
     </div>
-
-    <nav class="mobile-menu hidden" id="mobileMenu" aria-label="Mobile menu">
-      <button class="mobile-nav-link active" type="button" data-view="home">Home</button>
-      <button class="mobile-nav-link" type="button" data-view="lookup">Trade lookup</button>
-      <button class="mobile-nav-link" type="button" data-view="india-imports">India imports</button>
-      <button class="mobile-nav-link" type="button" data-view="bot">Trade Bot</button>
-      <button class="mobile-nav-link mobile-cta" type="button" data-view="quote">Request a quote &#8599;</button>
-    </nav>
   </header>
 
   <!-- VIEW 1: HOME -->
@@ -160,55 +155,57 @@
   <section class="view hidden" id="view-lookup">
     <div class="page-banner">
       <div class="container">
-        <div class="eyebrow-blue">TRADE INTELLIGENCE</div>
-        <h1 class="h1-page">Import &amp; export requirements</h1>
-        <p class="banner-sub">Enter an origin, a destination, and a product to find the documents and compliance steps to check.</p>
+        <button class="back-btn" type="button" data-back data-i18n="backBtn">&larr; Back</button>
+        <div class="eyebrow-blue" data-i18n="lookupEyebrow">TRADE INTELLIGENCE</div>
+        <h1 class="h1-page" data-i18n="lookupTitle">Import &amp; export requirements</h1>
+        <p class="banner-sub" data-i18n="lookupSub">Enter an origin, a destination, and a product to find the documents and compliance steps to check.</p>
       </div>
     </div>
 
     <div class="container view-body">
       <form class="surface-card" id="tradeForm">
         <div class="card-head">
-          <h2>Route &amp; product</h2>
-          <p>Select both ports and describe the goods you're planning to ship.</p>
+          <h2 data-i18n="routeCardTitle">Route &amp; product</h2>
+          <p data-i18n="routeCardSub">Select both ports and describe the goods you're planning to ship.</p>
         </div>
 
         <div class="corridor-grid">
           <div class="corridor-box">
-            <div class="box-badge-row"><span class="pill-tag">ORIGIN</span><strong>Export from</strong></div>
-            <label class="field-label" for="originCountry">Exporting country</label>
-            <input id="originCountry" list="countryList" type="text" required placeholder="Type or select any country" value="India" autocomplete="off" />
+            <div class="box-badge-row"><span class="pill-tag">ORIGIN</span><strong data-i18n="exportFrom">Export from</strong></div>
+            <label class="field-label" for="originCountry" data-i18n="lblOriginCountry">Exporting country</label>
+            <input id="originCountry" list="countryList" type="text" required placeholder="Type or select any country" value="" autocomplete="off" />
 
-            <label class="field-label" for="originRegion">Port state / region</label>
-            <input id="originRegion" list="originStateList" type="text" placeholder="Select or type state with ports" value="Gujarat" autocomplete="off" />
+            <label class="field-label" for="originRegion" data-i18n="lblOriginRegion">Port state / region</label>
+            <input id="originRegion" list="originStateList" type="text" placeholder="Select or type state with ports" value="" autocomplete="off" />
             <datalist id="originStateList"></datalist>
 
-            <label class="field-label" for="originPort">Export port</label>
-            <input id="originPort" list="originPortList" type="text" placeholder="Choose 1 port" value="Mundra" autocomplete="off" />
+            <label class="field-label" for="originPort" data-i18n="lblOriginPort">Export port</label>
+            <input id="originPort" list="originPortList" type="text" placeholder="Choose 1 port" value="" autocomplete="off" />
             <datalist id="originPortList"></datalist>
           </div>
 
           <button class="swap-btn" id="swapBtn" type="button" title="Swap countries" aria-label="Swap countries">&#8644;</button>
 
           <div class="corridor-box">
-            <div class="box-badge-row"><span class="pill-tag">DESTINATION</span><strong>Import to</strong></div>
-            <label class="field-label" for="destCountry">Importing country</label>
-            <input id="destCountry" list="countryList" type="text" required placeholder="Type or select any country" value="Canada" autocomplete="off" />
+            <div class="box-badge-row"><span class="pill-tag">DESTINATION</span><strong data-i18n="importTo">Import to</strong></div>
+            <label class="field-label" for="destCountry" data-i18n="lblDestCountry">Importing country</label>
+            <input id="destCountry" list="countryList" type="text" required placeholder="Type or select any country" value="" autocomplete="off" />
 
-            <label class="field-label" for="destRegion">Port state / region</label>
-            <input id="destRegion" list="destStateList" type="text" placeholder="Select or type state with ports" value="Ontario" autocomplete="off" />
+            <label class="field-label" for="destRegion" data-i18n="lblDestRegion">Port state / region</label>
+            <input id="destRegion" list="destStateList" type="text" placeholder="Select or type state with ports" value="" autocomplete="off" />
             <datalist id="destStateList"></datalist>
 
-            <label class="field-label" for="destPort">Import port</label>
-            <input id="destPort" list="destPortList" type="text" placeholder="Choose 1 port" value="Toronto" autocomplete="off" />
+            <label class="field-label" for="destPort" data-i18n="lblDestPort">Import port</label>
+            <input id="destPort" list="destPortList" type="text" placeholder="Choose 1 port" value="" autocomplete="off" />
             <datalist id="destPortList"></datalist>
           </div>
         </div>
 
         <div class="product-grid">
           <div class="field-group">
-            <label class="field-label" for="productCategory">Category</label>
+            <label class="field-label" for="productCategory" data-i18n="lblCategory">Category</label>
             <select id="productCategory">
+              <option value="">Select category...</option>
               <option value="Agriculture &amp; Spices">Agriculture &amp; Spices</option>
               <option value="Dry Fruits &amp; Nuts">Dry Fruits &amp; Nuts</option>
               <option value="Food &amp; Beverages">Food &amp; Beverages</option>
@@ -221,13 +218,13 @@
             </select>
           </div>
           <div class="field-group">
-            <label class="field-label" for="productName">Export product name</label>
-            <input id="productName" list="productNameList" type="text" placeholder="Select or type product name" value="Organic Turmeric Powder" autocomplete="off" />
+            <label class="field-label" for="productName" data-i18n="lblProductName">Export product name</label>
+            <input id="productName" list="productNameList" type="text" placeholder="Select or type product name" value="" autocomplete="off" />
             <datalist id="productNameList"></datalist>
           </div>
           <div class="field-group">
-            <label class="field-label" for="productDesc">Packaging / details (optional)</label>
-            <input id="productDesc" type="text" placeholder="e.g. Packed in 1 kg bags for commercial sale" value="Packed in 1 kg bags for commercial sale" />
+            <label class="field-label" for="productDesc" data-i18n="lblProductDesc">Packaging / details (optional)</label>
+            <input id="productDesc" type="text" placeholder="e.g. Packed in 1 kg bags for commercial sale" value="" />
           </div>
         </div>
 
@@ -238,7 +235,7 @@
             <button class="try-chip" type="button" data-origin="India" data-oreg="Gujarat" data-dest="Canada" data-dreg="Ontario" data-cat="Dry Fruits &amp; Nuts" data-prod="Cashew Nuts">IN &rarr; CA &bull; Cashew</button>
             <button class="try-chip" type="button" data-origin="India" data-oreg="West Bengal" data-dest="Canada" data-dreg="Ontario" data-cat="Food &amp; Beverages" data-prod="Green Tea">IN &rarr; CA &bull; Green Tea</button>
           </div>
-          <button class="btn btn-navy" id="searchSubmitBtn" type="submit">Find trade requirements &rarr;</button>
+          <button class="btn btn-navy" id="searchSubmitBtn" type="submit" data-i18n="btnFindTrade">Find trade requirements &rarr;</button>
         </div>
       </form>
 
@@ -259,9 +256,10 @@
   <section class="view hidden" id="view-india-imports">
     <div class="page-banner">
       <div class="container">
-        <div class="eyebrow-blue">INDIA TRADE RESEARCH</div>
-        <h1 class="h1-page">Most imported items in India (State-wise)</h1>
-        <p class="banner-sub">Select any Indian state to inspect its top imported commodities, major ports, and source countries — plus official government portals.</p>
+        <button class="back-btn" type="button" data-back data-i18n="backBtn">&larr; Back</button>
+        <div class="eyebrow-blue" data-i18n="importsEyebrow">INDIA TRADE RESEARCH</div>
+        <h1 class="h1-page" data-i18n="importsTitle">Most imported items in India (State-wise)</h1>
+        <p class="banner-sub" data-i18n="importsSub">Select any Indian state to inspect its top imported commodities, major ports, and source countries — plus official government portals.</p>
       </div>
     </div>
 
@@ -324,9 +322,10 @@
   <section class="view hidden" id="view-bot">
     <div class="page-banner">
       <div class="container">
-        <div class="eyebrow-blue">TRADE ASSISTANT</div>
-        <h1 class="h1-page">Ask Trade Bot</h1>
-        <p class="banner-sub">Get guidance on shipping documents, customs requirements, and Incoterms.</p>
+        <button class="back-btn" type="button" data-back data-i18n="backBtn">&larr; Back</button>
+        <div class="eyebrow-blue" data-i18n="botEyebrow">TRADE ASSISTANT</div>
+        <h1 class="h1-page" data-i18n="botTitle">Ask Trade Bot</h1>
+        <p class="banner-sub" data-i18n="botSub">Get guidance on shipping documents, customs requirements, and Incoterms.</p>
       </div>
     </div>
 
@@ -380,9 +379,10 @@
   <section class="view hidden" id="view-quote">
     <div class="page-banner">
       <div class="container">
-        <div class="eyebrow-blue">FREIGHT QUOTE</div>
-        <h1 class="h1-page">Request a shipping quote</h1>
-        <p class="banner-sub">Share your route, cargo details, and timing so the freight team can prepare a quote.</p>
+        <button class="back-btn" type="button" data-back data-i18n="backBtn">&larr; Back</button>
+        <div class="eyebrow-blue" data-i18n="quoteEyebrow">FREIGHT QUOTE</div>
+        <h1 class="h1-page" data-i18n="quoteTitle">Request a shipping quote</h1>
+        <p class="banner-sub" data-i18n="quoteSub">Share your route, cargo details, and timing so the freight team can prepare a quote.</p>
       </div>
     </div>
 

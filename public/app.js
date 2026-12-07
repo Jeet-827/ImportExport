@@ -98,29 +98,108 @@ const PRODUCTS_BY_CATEGORY = {
   "General Merchandise": ["Stainless Steel Kitchenware", "Wooden Furniture", "Handicrafts"]
 };
 
-// View switching
+// View switching & Back navigation
 const views = document.querySelectorAll(".view");
-const navLinks = document.querySelectorAll(".nav-link, .mobile-nav-link");
-const menuToggleBtn = document.getElementById("menuToggleBtn");
-const mobileMenu = document.getElementById("mobileMenu");
+const navLinks = document.querySelectorAll(".nav-link");
+let currentView = "home";
+const viewHistory = [];
 
-function closeMobileMenu() {
-  if (!mobileMenu || !menuToggleBtn) return;
-  mobileMenu.classList.add("hidden");
-  menuToggleBtn.setAttribute("aria-expanded", "false");
-}
-
-menuToggleBtn?.addEventListener("click", () => {
-  const isHidden = mobileMenu.classList.toggle("hidden");
-  menuToggleBtn.setAttribute("aria-expanded", String(!isHidden));
-});
-
-function switchView(viewName) {
+function switchView(viewName, pushHistory = true) {
+  if (pushHistory && currentView && currentView !== viewName) {
+    viewHistory.push(currentView);
+  }
+  currentView = viewName;
   views.forEach((v) => v.classList.toggle("hidden", v.id !== `view-${viewName}`));
   navLinks.forEach((l) => l.classList.toggle("active", l.dataset.view === viewName));
-  closeMobileMenu();
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
+
+document.querySelectorAll("[data-back]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const prev = viewHistory.pop() || "home";
+    switchView(prev, false);
+  });
+});
+
+// Theme toggle (Light / Dark)
+const themeToggleBtn = document.getElementById("themeToggleBtn");
+function applyTheme(theme) {
+  document.documentElement.setAttribute("data-theme", theme);
+  localStorage.setItem("trade_bot_theme", theme);
+  if (themeToggleBtn) {
+    themeToggleBtn.textContent = theme === "dark" ? "Light" : "Dark";
+  }
+}
+applyTheme(localStorage.getItem("trade_bot_theme") || "light");
+themeToggleBtn?.addEventListener("click", () => {
+  const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  applyTheme(next);
+});
+
+// Language switcher (EN / HI / GU)
+const I18N = {
+  en: {
+    navHome: "Home", navLookup: "Trade lookup", navImports: "India imports", navBot: "Trade Bot", navQuote: "Request a quote ↗",
+    backBtn: "← Back", lookupEyebrow: "TRADE INTELLIGENCE", lookupTitle: "Import & export requirements",
+    lookupSub: "Enter an origin, a destination, and a product to find the documents and compliance steps to check.",
+    routeCardTitle: "Route & product", routeCardSub: "Select both ports and describe the goods you're planning to ship.",
+    exportFrom: "Export from", importTo: "Import to",
+    lblOriginCountry: "Exporting country", lblOriginRegion: "Port state / region", lblOriginPort: "Export port",
+    lblDestCountry: "Importing country", lblDestRegion: "Port state / region", lblDestPort: "Import port",
+    lblCategory: "Category", lblProductName: "Export product name", lblProductDesc: "Packaging / details (optional)",
+    btnFindTrade: "Find trade requirements →",
+    importsEyebrow: "INDIA TRADE RESEARCH", importsTitle: "Most imported items in India (State-wise)",
+    importsSub: "Select any Indian state to inspect its top imported commodities, major ports, and source countries — plus official government portals.",
+    botEyebrow: "TRADE ASSISTANT", botTitle: "Ask Trade Bot", botSub: "Get guidance on shipping documents, customs requirements, and Incoterms.",
+    quoteEyebrow: "FREIGHT QUOTE", quoteTitle: "Request a shipping quote", quoteSub: "Share your route, cargo details, and timing so the freight team can prepare a quote."
+  },
+  hi: {
+    navHome: "होम", navLookup: "ट्रेड लुकअप", navImports: "भारत आयात", navBot: "ट्रेड बॉट", navQuote: "कोटेशन लें ↗",
+    backBtn: "← वापस", lookupEyebrow: "ट्रेड इंटेलिजेंस", lookupTitle: "आयात और निर्यात आवश्यकताएँ",
+    lookupSub: "दस्तावेज़ और नियम जानने के लिए मूल देश, गंतव्य देश और उत्पाद दर्ज करें।",
+    routeCardTitle: "रूट और उत्पाद", routeCardSub: "दोनों पोर्ट चुनें और अपने माल का विवरण लिखें।",
+    exportFrom: "निर्यात कहाँ से", importTo: "आयात कहाँ को",
+    lblOriginCountry: "निर्यात देश", lblOriginRegion: "पोर्ट राज्य / क्षेत्र", lblOriginPort: "निर्यात पोर्ट",
+    lblDestCountry: "आयात देश", lblDestRegion: "पोर्ट राज्य / क्षेत्र", lblDestPort: "आयात पोर्ट",
+    lblCategory: "श्रेणी", lblProductName: "निर्यात उत्पाद का नाम", lblProductDesc: "पैकेजिंग / विवरण (वैकल्पिक)",
+    btnFindTrade: "ट्रेड आवश्यकताएँ खोजें →",
+    importsEyebrow: "भारत व्यापार शोध", importsTitle: "भारत में सर्वाधिक आयातित वस्तुएँ (राज्यवार)",
+    importsSub: "प्रमुख आयातित वस्तुएँ, पोर्ट और स्रोत देश देखने के लिए कोई भी भारतीय राज्य चुनें।",
+    botEyebrow: "ट्रेड असिस्टेंट", botTitle: "ट्रेड बॉट से पूछें", botSub: "शिपिंग दस्तावेज़, कस्टम नियम और इनकोटरम्स पर मार्गदर्शन पाएं।",
+    quoteEyebrow: "फ्रेट कोट", quoteTitle: "शिपिंग कोटेशन अनुरोध", quoteSub: "अपना रूट, कार्गो विवरण और समय साझा करें।"
+  },
+  gu: {
+    navHome: "હોમ", navLookup: "ટ્રેડ લુકઅપ", navImports: "ભારત આયાત", navBot: "ટ્રેડ બોટ", navQuote: "ક્વોટ મેળવો ↗",
+    backBtn: "← પાછા", lookupEyebrow: "ટ્રેડ ઇન્ટેલિજન્સ", lookupTitle: "આયાત અને નિકાસ જરૂરિયાતો",
+    lookupSub: "દસ્તાવેજો અને નિયમો જાણવા માટે મૂળ દેશ, ગંતવ્ય દેશ અને ઉત્પાદન દાખલ કરો.",
+    routeCardTitle: "રૂટ અને ઉત્પાદન", routeCardSub: "બંને પોર્ટ પસંદ કરો અને તમારા માલની વિગતો લખો.",
+    exportFrom: "નિકાસ ક્યાંથી", importTo: "આયાત ક્યાં",
+    lblOriginCountry: "નિકાસ દેશ", lblOriginRegion: "પોર્ટ રાજ્ય / વિસ્તાર", lblOriginPort: "નિકાસ પોર્ટ",
+    lblDestCountry: "આયાત દેશ", lblDestRegion: "પોર્ટ રાજ્ય / વિસ્તાર", lblDestPort: "આયાત પોર્ટ",
+    lblCategory: "કેટેગરી", lblProductName: "નિકાસ ઉત્પાદનનું નામ", lblProductDesc: "પેકેજિંગ / વિગતો (વૈકલ્પિક)",
+    btnFindTrade: "ટ્રેડ જરૂરિયાતો શોધો →",
+    importsEyebrow: "ભારત વેપાર સંશોધન", importsTitle: "ભારતમાં સૌથી વધુ આયાત થતી વસ્તુઓ (રાજ્યવાર)",
+    importsSub: "મુખ્ય આયાત વસ્તુઓ, પોર્ટ અને સ્ત્રોત દેશો જોવા માટે કોઈપણ ભારતીય રાજ્ય પસંદ કરો.",
+    botEyebrow: "ટ્રેડ આસિસ્ટન્ટ", botTitle: "ટ્રેડ બોટને પૂછો", botSub: "શિપિંગ દસ્તાવેજો, કસ્ટમ્સ નિયમો અને ઇન્કોટર્મ્સ વિશે માર્ગદર્શન મેળવો.",
+    quoteEyebrow: "ફ્રેઇટ ક્વોટ", quoteTitle: "શિપિંગ ક્વોટ વિનંતી", quoteSub: "તમારો રૂટ, કાર્ગો વિગતો અને સમય શેર કરો."
+  }
+};
+
+const langSelect = document.getElementById("langSelect");
+let currentLang = localStorage.getItem("trade_bot_lang") || "en";
+
+function applyLanguage(lang) {
+  currentLang = I18N[lang] ? lang : "en";
+  localStorage.setItem("trade_bot_lang", currentLang);
+  if (langSelect) langSelect.value = currentLang;
+  const dict = I18N[currentLang];
+  document.querySelectorAll("[data-i18n]").forEach((el) => {
+    const key = el.dataset.i18n;
+    if (dict[key]) el.textContent = dict[key];
+  });
+}
+applyLanguage(currentLang);
+langSelect?.addEventListener("change", () => applyLanguage(langSelect.value));
 
 document.querySelectorAll("[data-view]").forEach((el) => {
   el.addEventListener("click", (e) => {
@@ -374,7 +453,7 @@ async function runTradeSearch() {
     const res = await fetch("/api/trade-intel", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ originCountry, originRegion, originPort, destCountry, destRegion, destPort, category, product }),
+      body: JSON.stringify({ originCountry, originRegion, originPort, destCountry, destRegion, destPort, category, product, language: currentLang }),
     });
     const data = await res.json();
     if (!res.ok) throw new Error(data.error || `Request failed (${res.status})`);
@@ -586,8 +665,9 @@ function renderIndiaStateDetail(stateName, data) {
 }
 
 async function loadIndiaStateImports(stateName, forceRefresh = false) {
-  if (!forceRefresh && stateImportsCache.has(stateName)) {
-    renderIndiaStateDetail(stateName, stateImportsCache.get(stateName));
+  const cacheKey = `${currentLang}:${stateName}`;
+  if (!forceRefresh && stateImportsCache.has(cacheKey)) {
+    renderIndiaStateDetail(stateName, stateImportsCache.get(cacheKey));
     return;
   }
 
@@ -605,11 +685,11 @@ async function loadIndiaStateImports(stateName, forceRefresh = false) {
     const res = await fetch("/api/india-imports", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ state: stateName }),
+      body: JSON.stringify({ state: stateName, language: currentLang }),
     });
     const data = await res.json();
     if (!res.ok) throw new Error(data.error || `Request failed (${res.status})`);
-    stateImportsCache.set(stateName, data);
+    stateImportsCache.set(cacheKey, data);
     renderIndiaStateList(stateSearchInput.value);
     renderIndiaStateDetail(stateName, data);
   } catch (err) {
@@ -673,7 +753,7 @@ async function sendChatMessage(text) {
     const res = await fetch("/api/chat", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ question: q }),
+      body: JSON.stringify({ question: q, language: currentLang }),
     });
     const data = await res.json();
     if (!res.ok) throw new Error(data.error || `Request failed (${res.status})`);
