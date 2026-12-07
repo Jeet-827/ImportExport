@@ -809,6 +809,7 @@ quoteForm.addEventListener("submit", (e) => {
 });
 
 async function checkHealth() {
+  if (!statusDot || !statusText) return;
   try {
     const res = await fetch("/api/health");
     const data = await res.json();
