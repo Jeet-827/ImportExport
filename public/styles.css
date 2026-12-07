@@ -425,10 +425,14 @@ body {
 }
 
 .tool-card {
+  width: 100%;
   border: 1px solid var(--border);
   border-radius: 14px;
   padding: 20px;
   background: #ffffff;
+  color: inherit;
+  font: inherit;
+  text-align: left;
   cursor: pointer;
   display: flex;
   flex-direction: column;
@@ -461,8 +465,23 @@ body {
   font-size: 16px;
 }
 
-.tool-card h3 { margin: 0 0 8px; font-size: 16px; }
-.tool-card p { margin: 0 0 14px; font-size: 13.5px; color: var(--text-secondary); flex: 1; }
+.tool-card h3,
+.tool-title {
+  display: block;
+  margin: 0 0 8px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.tool-card p,
+.tool-desc {
+  display: block;
+  margin: 0 0 14px;
+  font-size: 13.5px;
+  color: var(--text-secondary);
+  flex: 1;
+}
 
 .soft-band {
   background: var(--bg-soft);

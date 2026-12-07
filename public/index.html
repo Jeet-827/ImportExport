@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/styles.css?v=5" />
+  <link rel="stylesheet" href="/styles.css?v=6" />
 </head>
 <body>
   <datalist id="countryList"></datalist>
@@ -100,30 +100,30 @@
       <div class="eyebrow-blue" data-i18n="toolsEyebrow">SHIPPING TOOLS</div>
       <h2 class="h2-lg" data-i18n="toolsTitle">Tools for every stage of shipping</h2>
       <div class="tools-grid">
-        <article class="tool-card" data-view="lookup" role="button" tabindex="0">
-          <div class="tool-icon">&#128196;</div>
-          <h3 data-i18n="tool1Title">Trade requirements</h3>
-          <p data-i18n="tool1Sub">Find Required, Conditional, and Verify documents for any country and port pair.</p>
+        <button class="tool-card" type="button" data-view="lookup">
+          <span class="tool-icon">&#128196;</span>
+          <span class="tool-title" data-i18n="tool1Title">Trade requirements</span>
+          <span class="tool-desc" data-i18n="tool1Sub">Find Required, Conditional, and Verify documents for any country and port pair.</span>
           <span class="link-blue" data-i18n="tool1Link">Open trade lookup &rarr;</span>
-        </article>
-        <article class="tool-card" data-view="india-imports" role="button" tabindex="0">
-          <div class="tool-icon">&#128202;</div>
-          <h3 data-i18n="tool2Title">India state imports</h3>
-          <p data-i18n="tool2Sub">Explore the top imported commodities across Indian states plus official trade portals.</p>
+        </button>
+        <button class="tool-card" type="button" data-view="india-imports">
+          <span class="tool-icon">&#128202;</span>
+          <span class="tool-title" data-i18n="tool2Title">India state imports</span>
+          <span class="tool-desc" data-i18n="tool2Sub">Explore the top imported commodities across Indian states plus official trade portals.</span>
           <span class="link-blue" data-i18n="tool2Link">View state imports &rarr;</span>
-        </article>
-        <article class="tool-card" data-view="bot" role="button" tabindex="0">
-          <div class="tool-icon">&#128172;</div>
-          <h3 data-i18n="tool3Title">Trade assistant</h3>
-          <p data-i18n="tool3Sub">Ask about Incoterms, paperwork, CFIA/DGFT rules, or what to check before shipping.</p>
+        </button>
+        <button class="tool-card" type="button" data-view="bot">
+          <span class="tool-icon">&#128172;</span>
+          <span class="tool-title" data-i18n="tool3Title">Trade assistant</span>
+          <span class="tool-desc" data-i18n="tool3Sub">Ask about Incoterms, paperwork, CFIA/DGFT rules, or what to check before shipping.</span>
           <span class="link-blue" data-i18n="tool3Link">Ask Trade Bot &rarr;</span>
-        </article>
-        <article class="tool-card" data-view="quote" role="button" tabindex="0">
-          <div class="tool-icon">&#128674;</div>
-          <h3 data-i18n="tool4Title">Freight quote</h3>
-          <p data-i18n="tool4Sub">Share your origin port, destination port, and container details for a shipment quote.</p>
+        </button>
+        <button class="tool-card" type="button" data-view="quote">
+          <span class="tool-icon">&#128674;</span>
+          <span class="tool-title" data-i18n="tool4Title">Freight quote</span>
+          <span class="tool-desc" data-i18n="tool4Sub">Share your origin port, destination port, and container details for a shipment quote.</span>
           <span class="link-blue" data-i18n="tool4Link">Request a quote &rarr;</span>
-        </article>
+        </button>
       </div>
     </div>
 
@@ -505,6 +505,6 @@
     </div>
   </footer>
 
-  <script src="/app.js?v=5" type="module"></script>
+  <script src="/app.js?v=6" type="module"></script>
 </body>
 </html>
