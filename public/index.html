@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/styles.css?v=3" />
+  <link rel="stylesheet" href="/styles.css?v=4" />
 </head>
 <body>
   <datalist id="countryList"></datalist>
@@ -48,12 +48,12 @@
     <div class="hero-navy">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <div class="hero-eyebrow">OCEAN FREIGHT / GLOBAL TRADE</div>
-          <h1>Plan your shipment.<br />Track it to port.</h1>
-          <p>Check import and export requirements, explore India's state-wise top imports, and ask Trade Bot before your cargo leaves port.</p>
+          <div class="hero-eyebrow" data-i18n="heroEyebrow">OCEAN FREIGHT / GLOBAL TRADE</div>
+          <h1 data-i18n="heroTitle">Plan your shipment. Track it to port.</h1>
+          <p data-i18n="heroSub">Check import and export requirements, explore India's state-wise top imports, and ask Trade Bot before your cargo leaves port.</p>
           <div class="hero-actions">
-            <button class="btn btn-blue" type="button" data-view="lookup">Check trade requirements &#8599;</button>
-            <button class="btn btn-navy-ghost" type="button" data-view="india-imports">India state-wise imports &rarr;</button>
+            <button class="btn btn-blue" type="button" data-view="lookup" data-i18n="heroBtnLookup">Check trade requirements &#8599;</button>
+            <button class="btn btn-navy-ghost" type="button" data-view="india-imports" data-i18n="heroBtnImports">India state-wise imports &rarr;</button>
           </div>
         </div>
 
@@ -67,72 +67,72 @@
       <div class="quick-strip">
         <button class="quick-card" type="button" data-view="lookup">
           <span class="qc-icon">&#128196;</span>
-          <span class="qc-text"><strong>Trade lookup</strong><small>Check documents for your route</small></span>
+          <span class="qc-text"><strong data-i18n="qcLookupTitle">Trade lookup</strong><small data-i18n="qcLookupSub">Check documents for your route</small></span>
           <span class="qc-arrow">&#8599;</span>
         </button>
         <button class="quick-card" type="button" data-view="india-imports">
           <span class="qc-icon">&#127470;&#127475;</span>
-          <span class="qc-text"><strong>India state imports</strong><small>Top imported items by state &amp; portals</small></span>
+          <span class="qc-text"><strong data-i18n="qcImportsTitle">India state imports</strong><small data-i18n="qcImportsSub">Top imported items by state &amp; portals</small></span>
           <span class="qc-arrow">&#8599;</span>
         </button>
         <button class="quick-card" type="button" data-view="bot">
           <span class="qc-icon">&#128172;</span>
-          <span class="qc-text"><strong>Ask Trade Bot</strong><small>AI assistant for customs &amp; Incoterms</small></span>
+          <span class="qc-text"><strong data-i18n="qcBotTitle">Ask Trade Bot</strong><small data-i18n="qcBotSub">AI assistant for customs &amp; Incoterms</small></span>
           <span class="qc-arrow">&#8599;</span>
         </button>
       </div>
     </div>
 
     <div class="container section-block">
-      <div class="eyebrow-blue">SHIPPING TOOLS</div>
-      <h2 class="h2-lg">Tools for every stage of shipping</h2>
+      <div class="eyebrow-blue" data-i18n="toolsEyebrow">SHIPPING TOOLS</div>
+      <h2 class="h2-lg" data-i18n="toolsTitle">Tools for every stage of shipping</h2>
       <div class="tools-grid">
         <article class="tool-card">
           <div class="tool-icon">&#128196;</div>
-          <h3>Trade requirements</h3>
-          <p>Find Required, Conditional, and Verify documents for any country and port pair.</p>
-          <button class="link-blue" type="button" data-view="lookup">Open trade lookup &rarr;</button>
+          <h3 data-i18n="tool1Title">Trade requirements</h3>
+          <p data-i18n="tool1Sub">Find Required, Conditional, and Verify documents for any country and port pair.</p>
+          <button class="link-blue" type="button" data-view="lookup" data-i18n="tool1Link">Open trade lookup &rarr;</button>
         </article>
         <article class="tool-card">
           <div class="tool-icon">&#128202;</div>
-          <h3>India state imports</h3>
-          <p>Explore the top imported commodities across Indian states plus official trade portals.</p>
-          <button class="link-blue" type="button" data-view="india-imports">View state imports &rarr;</button>
+          <h3 data-i18n="tool2Title">India state imports</h3>
+          <p data-i18n="tool2Sub">Explore the top imported commodities across Indian states plus official trade portals.</p>
+          <button class="link-blue" type="button" data-view="india-imports" data-i18n="tool2Link">View state imports &rarr;</button>
         </article>
         <article class="tool-card">
           <div class="tool-icon">&#128172;</div>
-          <h3>Trade assistant</h3>
-          <p>Ask about Incoterms, paperwork, CFIA/DGFT rules, or what to check before shipping.</p>
-          <button class="link-blue" type="button" data-view="bot">Ask Trade Bot &rarr;</button>
+          <h3 data-i18n="tool3Title">Trade assistant</h3>
+          <p data-i18n="tool3Sub">Ask about Incoterms, paperwork, CFIA/DGFT rules, or what to check before shipping.</p>
+          <button class="link-blue" type="button" data-view="bot" data-i18n="tool3Link">Ask Trade Bot &rarr;</button>
         </article>
         <article class="tool-card">
           <div class="tool-icon">&#128674;</div>
-          <h3>Freight quote</h3>
-          <p>Share your origin port, destination port, and container details for a shipment quote.</p>
-          <button class="link-blue" type="button" data-view="quote">Request a quote &rarr;</button>
+          <h3 data-i18n="tool4Title">Freight quote</h3>
+          <p data-i18n="tool4Sub">Share your origin port, destination port, and container details for a shipment quote.</p>
+          <button class="link-blue" type="button" data-view="quote" data-i18n="tool4Link">Request a quote &rarr;</button>
         </article>
       </div>
     </div>
 
     <div class="soft-band">
       <div class="container">
-        <div class="eyebrow-blue">HOW IT WORKS</div>
-        <h2 class="h2-lg">From route planning to arrival</h2>
+        <div class="eyebrow-blue" data-i18n="howEyebrow">HOW IT WORKS</div>
+        <h2 class="h2-lg" data-i18n="howTitle">From route planning to arrival</h2>
         <div class="three-steps">
           <div class="step-item">
             <span class="step-num">01</span>
-            <h3>Plan your route</h3>
-            <p>Choose the exporting and importing countries, port states, and specific ports.</p>
+            <h3 data-i18n="step1Title">Plan your route</h3>
+            <p data-i18n="step1Sub">Choose the exporting and importing countries, port states, and specific ports.</p>
           </div>
           <div class="step-item">
             <span class="step-num">02</span>
-            <h3>Verify requirements</h3>
-            <p>See what is Required, Conditional, or needs verification against official portals.</p>
+            <h3 data-i18n="step2Title">Verify requirements</h3>
+            <p data-i18n="step2Sub">See what is Required, Conditional, or needs verification against official portals.</p>
           </div>
           <div class="step-item">
             <span class="step-num">03</span>
-            <h3>Ask &amp; ship</h3>
-            <p>Use Trade Bot for follow-ups or submit a freight quote request for your cargo.</p>
+            <h3 data-i18n="step3Title">Ask &amp; ship</h3>
+            <p data-i18n="step3Sub">Use Trade Bot for follow-ups or submit a freight quote request for your cargo.</p>
           </div>
         </div>
       </div>
@@ -141,10 +141,10 @@
     <div class="container cta-wrap">
       <div class="cta-banner">
         <div>
-          <h3>Ready to ship?</h3>
-          <p>Tell us what you're moving, where it's going, and when it needs to leave.</p>
+          <h3 data-i18n="ctaTitle">Ready to ship?</h3>
+          <p data-i18n="ctaSub">Tell us what you're moving, where it's going, and when it needs to leave.</p>
         </div>
-        <button class="btn btn-navy" type="button" data-view="quote">Request a quote &#8599;</button>
+        <button class="btn btn-navy" type="button" data-view="quote" data-i18n="navQuote">Request a quote &#8599;</button>
       </div>
     </div>
   </section>
@@ -172,32 +172,32 @@
 
         <div class="corridor-grid">
           <div class="corridor-box">
-            <div class="box-badge-row"><span class="pill-tag">ORIGIN</span><strong data-i18n="exportFrom">Export from</strong></div>
+            <div class="box-badge-row"><span class="pill-tag" data-i18n="badgeOrigin">ORIGIN</span><strong data-i18n="exportFrom">Export from</strong></div>
             <label class="field-label" for="originCountry" data-i18n="lblOriginCountry">Exporting country</label>
-            <input id="originCountry" list="countryList" type="text" required placeholder="Type or select any country" value="" autocomplete="off" />
+            <input id="originCountry" list="countryList" type="text" required data-i18n-placeholder="phCountry" placeholder="Type or select any country" value="" autocomplete="off" />
 
             <label class="field-label" for="originRegion" data-i18n="lblOriginRegion">Port state / region</label>
-            <input id="originRegion" list="originStateList" type="text" placeholder="Select or type state with ports" value="" autocomplete="off" />
+            <input id="originRegion" list="originStateList" type="text" data-i18n-placeholder="phState" placeholder="Select or type state with ports" value="" autocomplete="off" />
             <datalist id="originStateList"></datalist>
 
             <label class="field-label" for="originPort" data-i18n="lblOriginPort">Export port</label>
-            <input id="originPort" list="originPortList" type="text" placeholder="Choose 1 port" value="" autocomplete="off" />
+            <input id="originPort" list="originPortList" type="text" data-i18n-placeholder="phPort" placeholder="Choose 1 port" value="" autocomplete="off" />
             <datalist id="originPortList"></datalist>
           </div>
 
           <button class="swap-btn" id="swapBtn" type="button" title="Swap countries" aria-label="Swap countries">&#8644;</button>
 
           <div class="corridor-box">
-            <div class="box-badge-row"><span class="pill-tag">DESTINATION</span><strong data-i18n="importTo">Import to</strong></div>
+            <div class="box-badge-row"><span class="pill-tag" data-i18n="badgeDest">DESTINATION</span><strong data-i18n="importTo">Import to</strong></div>
             <label class="field-label" for="destCountry" data-i18n="lblDestCountry">Importing country</label>
-            <input id="destCountry" list="countryList" type="text" required placeholder="Type or select any country" value="" autocomplete="off" />
+            <input id="destCountry" list="countryList" type="text" required data-i18n-placeholder="phCountry" placeholder="Type or select any country" value="" autocomplete="off" />
 
             <label class="field-label" for="destRegion" data-i18n="lblDestRegion">Port state / region</label>
-            <input id="destRegion" list="destStateList" type="text" placeholder="Select or type state with ports" value="" autocomplete="off" />
+            <input id="destRegion" list="destStateList" type="text" data-i18n-placeholder="phState" placeholder="Select or type state with ports" value="" autocomplete="off" />
             <datalist id="destStateList"></datalist>
 
             <label class="field-label" for="destPort" data-i18n="lblDestPort">Import port</label>
-            <input id="destPort" list="destPortList" type="text" placeholder="Choose 1 port" value="" autocomplete="off" />
+            <input id="destPort" list="destPortList" type="text" data-i18n-placeholder="phPort" placeholder="Choose 1 port" value="" autocomplete="off" />
             <datalist id="destPortList"></datalist>
           </div>
         </div>
@@ -206,32 +206,32 @@
           <div class="field-group">
             <label class="field-label" for="productCategory" data-i18n="lblCategory">Category</label>
             <select id="productCategory">
-              <option value="">Select category...</option>
-              <option value="Agriculture &amp; Spices">Agriculture &amp; Spices</option>
-              <option value="Dry Fruits &amp; Nuts">Dry Fruits &amp; Nuts</option>
-              <option value="Food &amp; Beverages">Food &amp; Beverages</option>
-              <option value="Textiles &amp; Apparel">Textiles &amp; Apparel</option>
-              <option value="Electronics &amp; Hardware">Electronics &amp; Hardware</option>
-              <option value="Industrial Machinery">Industrial Machinery</option>
-              <option value="Pharmaceuticals &amp; Chemicals">Pharmaceuticals &amp; Chemicals</option>
-              <option value="Automotive Parts">Automotive Parts</option>
-              <option value="General Merchandise">General Merchandise</option>
+              <option value="" data-i18n="catPlaceholder">Select category...</option>
+              <option value="Agriculture &amp; Spices" data-i18n="catAgri">Agriculture &amp; Spices</option>
+              <option value="Dry Fruits &amp; Nuts" data-i18n="catDryFruits">Dry Fruits &amp; Nuts</option>
+              <option value="Food &amp; Beverages" data-i18n="catFood">Food &amp; Beverages</option>
+              <option value="Textiles &amp; Apparel" data-i18n="catTextiles">Textiles &amp; Apparel</option>
+              <option value="Electronics &amp; Hardware" data-i18n="catElectronics">Electronics &amp; Hardware</option>
+              <option value="Industrial Machinery" data-i18n="catMachinery">Industrial Machinery</option>
+              <option value="Pharmaceuticals &amp; Chemicals" data-i18n="catPharma">Pharmaceuticals &amp; Chemicals</option>
+              <option value="Automotive Parts" data-i18n="catAuto">Automotive Parts</option>
+              <option value="General Merchandise" data-i18n="catGeneral">General Merchandise</option>
             </select>
           </div>
           <div class="field-group">
             <label class="field-label" for="productName" data-i18n="lblProductName">Export product name</label>
-            <input id="productName" list="productNameList" type="text" placeholder="Select or type product name" value="" autocomplete="off" />
+            <input id="productName" list="productNameList" type="text" data-i18n-placeholder="phProductName" placeholder="Select or type product name" value="" autocomplete="off" />
             <datalist id="productNameList"></datalist>
           </div>
           <div class="field-group">
             <label class="field-label" for="productDesc" data-i18n="lblProductDesc">Packaging / details (optional)</label>
-            <input id="productDesc" type="text" placeholder="e.g. Packed in 1 kg bags for commercial sale" value="" />
+            <input id="productDesc" type="text" data-i18n-placeholder="phProductDesc" placeholder="e.g. Packed in 1 kg bags for commercial sale" value="" />
           </div>
         </div>
 
         <div class="search-footer">
           <div class="try-row">
-            <span class="try-label">Try:</span>
+            <span class="try-label" data-i18n="tryLabel">Try:</span>
             <button class="try-chip" type="button" data-origin="India" data-oreg="Gujarat" data-dest="Canada" data-dreg="Ontario" data-cat="Agriculture &amp; Spices" data-prod="Organic Turmeric Powder">IN &rarr; CA &bull; Turmeric</button>
             <button class="try-chip" type="button" data-origin="India" data-oreg="Gujarat" data-dest="Canada" data-dreg="Ontario" data-cat="Dry Fruits &amp; Nuts" data-prod="Cashew Nuts">IN &rarr; CA &bull; Cashew</button>
             <button class="try-chip" type="button" data-origin="India" data-oreg="West Bengal" data-dest="Canada" data-dreg="Ontario" data-cat="Food &amp; Beverages" data-prod="Green Tea">IN &rarr; CA &bull; Green Tea</button>
@@ -246,7 +246,7 @@
             <span class="eyebrow-blue" id="resultsCorridorLabel">CORRIDOR</span>
             <h2 id="resultsTitle">Trade Requirements</h2>
           </div>
-          <button class="btn btn-outline btn-sm" id="followUpChatBtn" type="button">Ask Trade Bot &rarr;</button>
+          <button class="btn btn-outline btn-sm" id="followUpChatBtn" type="button" data-i18n="btnAskFollowUp">Ask Trade Bot &rarr;</button>
         </div>
         <div id="resultsBody"></div>
       </section>
@@ -270,8 +270,8 @@
     <div class="container view-body">
       <div class="imports-layout">
         <aside class="surface-card states-sidebar">
-          <h3>Indian States &amp; UTs</h3>
-          <input id="stateSearchInput" class="state-filter-input" type="text" placeholder="Filter state or item..." />
+          <h3 data-i18n="statesSidebarTitle">Indian States &amp; UTs</h3>
+          <input id="stateSearchInput" class="state-filter-input" type="text" data-i18n-placeholder="phStateFilter" placeholder="Filter state or item..." />
           <div class="state-list" id="indiaStateList"></div>
         </aside>
 
@@ -280,39 +280,39 @@
 
           <div class="surface-card portals-card">
             <div class="card-head">
-              <div class="eyebrow-blue">OFFICIAL GOVERNMENT PORTALS</div>
-              <h2>5 Official Websites for Indian Trade Research</h2>
-              <p>Verify live commodity numbers, HS codes, export/import policies, and state-wise product data directly on government portals.</p>
+              <div class="eyebrow-blue" data-i18n="portalsEyebrow">OFFICIAL GOVERNMENT PORTALS</div>
+              <h2 data-i18n="portalsTitle">5 Official Websites for Indian Trade Research</h2>
+              <p data-i18n="portalsSub">Verify live commodity numbers, HS codes, export/import policies, and state-wise product data directly on government portals.</p>
             </div>
             <div class="portals-grid">
               <a class="portal-item" href="https://niryat.gov.in/" target="_blank" rel="noopener noreferrer">
                 <span class="portal-num">01</span>
                 <strong>NIRYAT Portal</strong>
-                <small>State-wise &amp; commodity-wise Indian trade overview</small>
+                <small data-i18n="portal1Desc">State-wise &amp; commodity-wise Indian trade overview</small>
                 <span class="link-blue">niryat.gov.in &#8599;</span>
               </a>
               <a class="portal-item" href="https://www.dgft.gov.in/" target="_blank" rel="noopener noreferrer">
                 <span class="portal-num">02</span>
                 <strong>DGFT India</strong>
-                <small>IEC code, import/export policy &amp; licensing</small>
+                <small data-i18n="portal2Desc">IEC code, import/export policy &amp; licensing</small>
                 <span class="link-blue">dgft.gov.in &#8599;</span>
               </a>
               <a class="portal-item" href="https://odop.mofpi.gov.in/" target="_blank" rel="noopener noreferrer">
                 <span class="portal-num">03</span>
                 <strong>ODOP (MOFPI)</strong>
-                <small>One District One Product state-wise directory</small>
+                <small data-i18n="portal3Desc">One District One Product state-wise directory</small>
                 <span class="link-blue">odop.mofpi.gov.in &#8599;</span>
               </a>
               <a class="portal-item" href="https://indiantradeportal.in/" target="_blank" rel="noopener noreferrer">
                 <span class="portal-num">04</span>
                 <strong>Indian Trade Portal</strong>
-                <small>HS-wise tariffs, RoO &amp; top partner markets</small>
+                <small data-i18n="portal4Desc">HS-wise tariffs, RoO &amp; top partner markets</small>
                 <span class="link-blue">indiantradeportal.in &#8599;</span>
               </a>
               <a class="portal-item" href="https://tradestat.commerce.gov.in/" target="_blank" rel="noopener noreferrer">
                 <span class="portal-num">05</span>
                 <strong>Tradestat Commerce</strong>
-                <small>Official HS-chapter import &amp; export statistics</small>
+                <small data-i18n="portal5Desc">Official HS-chapter import &amp; export statistics</small>
                 <span class="link-blue">tradestat.commerce.gov.in &#8599;</span>
               </a>
             </div>
@@ -339,19 +339,19 @@
     <div class="container view-body">
       <div class="bot-layout">
         <aside class="surface-card bot-sidebar">
-          <h3>Suggested questions</h3>
+          <h3 data-i18n="suggestedTitle">Suggested questions</h3>
           <div class="suggested-list">
             <button class="suggested-btn" type="button" data-q="Compare FOB and CIF in a structured markdown table.">
-              <span>Compare FOB and CIF</span><span>&#8599;</span>
+              <span data-i18n="sq1">Compare FOB and CIF</span><span>&#8599;</span>
             </button>
             <button class="suggested-btn" type="button" data-q="What documents do I need to export spices from India?">
-              <span>What documents do I need to export spices from India?</span><span>&#8599;</span>
+              <span data-i18n="sq2">What documents do I need to export spices from India?</span><span>&#8599;</span>
             </button>
             <button class="suggested-btn" type="button" data-q="What are the top imported items into Gujarat ports and what customs steps apply?">
-              <span>Top imported items into Gujarat ports</span><span>&#8599;</span>
+              <span data-i18n="sq3">Top imported items into Gujarat ports</span><span>&#8599;</span>
             </button>
             <button class="suggested-btn" type="button" data-q="How do I choose between a 20ft, 40ft high-cube, and reefer container?">
-              <span>How do I choose a container?</span><span>&#8599;</span>
+              <span data-i18n="sq4">How do I choose a container?</span><span>&#8599;</span>
             </button>
           </div>
         </aside>
@@ -359,24 +359,24 @@
         <div class="surface-card bot-main">
           <div class="bot-header">
             <div>
-              <h2>Trade Bot assistant</h2>
-              <small>Shipping documents &bull; Customs &bull; Incoterms</small>
+              <h2 data-i18n="botCardTitle">Trade Bot assistant</h2>
+              <small data-i18n="botCardSub">Shipping documents &bull; Customs &bull; Incoterms</small>
             </div>
-            <button class="btn btn-soft-blue btn-sm" id="clearChatBtn" type="button">+ New chat</button>
+            <button class="btn btn-soft-blue btn-sm" id="clearChatBtn" type="button" data-i18n="btnNewChat">+ New chat</button>
           </div>
 
           <div class="chat-messages" id="chatMessages">
             <div class="chat-welcome" id="chatEmpty">
               <strong>Trade Bot</strong>
-              <p>What are you shipping? Share your origin, destination, and cargo, or pick a suggested question to get started.</p>
+              <p data-i18n="chatWelcome">What are you shipping? Share your origin, destination, and cargo, or pick a suggested question to get started.</p>
             </div>
           </div>
 
           <form class="chat-form" id="chatForm">
-            <textarea id="chatInput" rows="1" maxlength="2000" placeholder="Ask any trade question..."></textarea>
-            <button class="btn btn-navy btn-sm" id="chatSendBtn" type="submit" disabled>Send &uarr;</button>
+            <textarea id="chatInput" rows="1" maxlength="2000" data-i18n-placeholder="phChatInput" placeholder="Ask any trade question..."></textarea>
+            <button class="btn btn-navy btn-sm" id="chatSendBtn" type="submit" disabled data-i18n="btnSend">Send &uarr;</button>
           </form>
-          <p class="chat-note">Always verify trade guidance with the relevant customs authority.</p>
+          <p class="chat-note" data-i18n="chatNote">Always verify trade guidance with the relevant customs authority.</p>
         </div>
       </div>
     </div>
@@ -400,19 +400,19 @@
       <div class="quote-layout">
         <form class="surface-card" id="quoteForm">
           <div class="card-head">
-            <h2>Shipment details</h2>
+            <h2 data-i18n="quoteCardTitle">Shipment details</h2>
           </div>
           <div class="quote-grid">
             <div class="field-group">
-              <label class="field-label" for="quoteOrigin">Origin port</label>
-              <input id="quoteOrigin" type="text" required placeholder="e.g. Mundra, India" />
+              <label class="field-label" for="quoteOrigin" data-i18n="lblQuoteOrigin">Origin port</label>
+              <input id="quoteOrigin" type="text" required data-i18n-placeholder="phQuoteOrigin" placeholder="e.g. Mundra, India" value="" />
             </div>
             <div class="field-group">
-              <label class="field-label" for="quoteDest">Destination port</label>
-              <input id="quoteDest" type="text" required placeholder="e.g. Toronto, Canada" />
+              <label class="field-label" for="quoteDest" data-i18n="lblQuoteDest">Destination port</label>
+              <input id="quoteDest" type="text" required data-i18n-placeholder="phQuoteDest" placeholder="e.g. Toronto, Canada" value="" />
             </div>
             <div class="field-group">
-              <label class="field-label" for="quoteContainer">Container type</label>
+              <label class="field-label" for="quoteContainer" data-i18n="lblQuoteContainer">Container type</label>
               <select id="quoteContainer">
                 <option value="20ft Standard Dry">20ft Standard Dry</option>
                 <option value="40ft Standard Dry">40ft Standard Dry</option>
@@ -422,46 +422,46 @@
               </select>
             </div>
             <div class="field-group">
-              <label class="field-label" for="quoteCount">Number of containers</label>
-              <input id="quoteCount" type="number" min="1" placeholder="e.g. 1" value="" />
+              <label class="field-label" for="quoteCount" data-i18n="lblQuoteCount">Number of containers</label>
+              <input id="quoteCount" type="number" min="1" data-i18n-placeholder="phQuoteCount" placeholder="e.g. 1" value="" />
             </div>
             <div class="field-group">
-              <label class="field-label" for="quoteCargo">Cargo description</label>
-              <input id="quoteCargo" type="text" required placeholder="e.g., palleted packaged food" />
+              <label class="field-label" for="quoteCargo" data-i18n="lblQuoteCargo">Cargo description</label>
+              <input id="quoteCargo" type="text" required data-i18n-placeholder="phQuoteCargo" placeholder="e.g., palleted packaged food" value="" />
             </div>
             <div class="field-group">
-              <label class="field-label" for="quoteDate">Cargo ready date</label>
-              <input id="quoteDate" type="date" />
+              <label class="field-label" for="quoteDate" data-i18n="lblQuoteDate">Cargo ready date</label>
+              <input id="quoteDate" type="date" value="" />
             </div>
             <div class="field-group">
-              <label class="field-label" for="quoteCompany">Company name</label>
-              <input id="quoteCompany" type="text" required placeholder="Enter company name" />
+              <label class="field-label" for="quoteCompany" data-i18n="lblQuoteCompany">Company name</label>
+              <input id="quoteCompany" type="text" required data-i18n-placeholder="phQuoteCompany" placeholder="Enter company name" value="" />
             </div>
             <div class="field-group">
-              <label class="field-label" for="quoteEmail">Work email</label>
-              <input id="quoteEmail" type="email" required placeholder="name@company.com" />
+              <label class="field-label" for="quoteEmail" data-i18n="lblQuoteEmail">Work email</label>
+              <input id="quoteEmail" type="email" required data-i18n-placeholder="phQuoteEmail" placeholder="name@company.com" value="" />
             </div>
           </div>
           <div class="quote-footer">
-            <span class="muted-sm">This request is not a booking.</span>
-            <button class="btn btn-navy" type="submit">Submit quote request &rarr;</button>
+            <span class="muted-sm" data-i18n="quoteDisclaimer">This request is not a booking.</span>
+            <button class="btn btn-navy" type="submit" data-i18n="btnQuoteSubmit">Submit quote request &rarr;</button>
           </div>
           <div class="quote-result hidden" id="quoteResult"></div>
         </form>
 
         <aside class="navy-side-card">
-          <h3>Before you request</h3>
+          <h3 data-i18n="beforeReqTitle">Before you request</h3>
           <div class="navy-tip">
-            <strong>Route</strong>
-            <p>Have your origin and destination ports ready.</p>
+            <strong data-i18n="tipRouteTitle">Route</strong>
+            <p data-i18n="tipRouteSub">Have your origin and destination ports ready.</p>
           </div>
           <div class="navy-tip">
-            <strong>Cargo</strong>
-            <p>Know your total weight, dimensions, and any temperature needs.</p>
+            <strong data-i18n="tipCargoTitle">Cargo</strong>
+            <p data-i18n="tipCargoSub">Know your total weight, dimensions, and any temperature needs.</p>
           </div>
           <div class="navy-tip">
-            <strong>Timing</strong>
-            <p>Include the earliest date your cargo can be collected.</p>
+            <strong data-i18n="tipTimingTitle">Timing</strong>
+            <p data-i18n="tipTimingSub">Include the earliest date your cargo can be collected.</p>
           </div>
         </aside>
       </div>
@@ -476,22 +476,22 @@
           <span class="brand-mark brand-mark-footer" aria-hidden="true">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
           </span>
-          <strong>Trade Bot</strong>
+          <strong>TRADE DOCS</strong>
         </div>
         <div class="footer-nav">
-          <button type="button" data-view="lookup">Trade lookup</button>
-          <button type="button" data-view="india-imports">India imports</button>
-          <button type="button" data-view="bot">Trade Bot</button>
-          <button type="button" data-view="quote">Request a quote</button>
+          <button type="button" data-view="lookup" data-i18n="navLookup">Trade Lookup</button>
+          <button type="button" data-view="india-imports" data-i18n="navImports">India Imports</button>
+          <button type="button" data-view="bot" data-i18n="navBot">Trade Bot</button>
+          <button type="button" data-view="quote" data-i18n="navQuoteShort">Request a quote</button>
         </div>
       </div>
       <div class="footer-bottom">
-        <span>&copy; 2026 Trade Bot</span>
-        <span>Trade guidance only. Confirm requirements with official sources or a licensed customs broker.</span>
+        <span>&copy; 2026 TRADE DOCS</span>
+        <span data-i18n="footerDisclaimer">Trade guidance only. Confirm requirements with official sources or a licensed customs broker.</span>
       </div>
     </div>
   </footer>
 
-  <script src="/app.js?v=3" type="module"></script>
+  <script src="/app.js?v=4" type="module"></script>
 </body>
 </html>
