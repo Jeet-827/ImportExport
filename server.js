@@ -8,6 +8,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const app = express();
 const PORT = process.env.PORT || 3000;
 
+app.set("trust proxy", 1);
 app.disable("x-powered-by");
 
 app.use((req, res, next) => {
@@ -121,14 +122,18 @@ app.use((req, res) => {
   res.status(404).json({ error: "Not found" });
 });
 
-const server = app.listen(PORT, () => {
-  console.log(`Server running on port ${PORT}`);
-});
+if (!process.env.VERCEL) {
+  const server = app.listen(PORT, () => {
+    console.log(`Server running on port ${PORT}`);
+  });
 
-function shutdown(signal) {
-  console.log(`Received ${signal}, shutting down...`);
-  server.close(() => process.exit(0));
+  function shutdown(signal) {
+    console.log(`Received ${signal}, shutting down...`);
+    server.close(() => process.exit(0));
+  }
+
+  process.on("SIGINT", () => shutdown("SIGINT"));
+  process.on("SIGTERM", () => shutdown("SIGTERM"));
 }
 
-process.on("SIGINT", () => shutdown("SIGINT"));
-process.on("SIGTERM", () => shutdown("SIGTERM"));
+export default app;
